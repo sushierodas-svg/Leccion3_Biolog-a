@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metabolismo Celular – Lección 3 | Biología 5°</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap');
+
+  :root {
+    --naranja: #db6015;
+    --amarillo: #f7be00;
+    --azul-oscuro: #244b5a;
+    --rojo: #993921;
+    --azul-claro: #f0f8ff;
+    --blanco: #ffffff;
+    --gris: #f5f7fa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #e8eef2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .viewer {
+    width: 100%;
+    max-width: 900px;
+    position: relative;
+    user-select: none;
+  }
+
+  /* ── SLIDES ── */
+  .slide {
+    display: none;
+    height: 580px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+    position: relative;
+    background: var(--blanco);
+    animation: fadeIn .35s ease;
+  }
+  .slide.active { display: flex; flex-direction: column; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── NAVIGATION ── */
+  .nav-btn {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--azul-oscuro);
+    color: #fff;
+    border: none;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    transition: background .2s, transform .1s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-btn:hover { background: var(--naranja); transform: translateY(-50%) scale(1.08); }
+  .nav-btn:active { transform: translateY(-50%) scale(.95); }
+  #btn-prev { left: calc(50% - 490px); }
+  #btn-next { right: calc(50% - 490px); }
+
+  @media (max-width: 1000px) {
+    #btn-prev { left: 4px; }
+    #btn-next { right: 4px; }
+    .viewer { max-width: 98vw; }
+  }
+
+  /* Progress */
+  .progress-bar {
+    height: 5px;
+    background: #dde4ea;
+    border-radius: 0 0 3px 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--naranja), var(--amarillo));
+    border-radius: 3px;
+    transition: width .4s ease;
+  }
+
+  /* Slide counter */
+  .slide-counter {
+    text-align: center;
+    padding: 6px;
+    font-size: .78rem;
+    color: #7a8fa0;
+    background: #eef2f5;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  /* ── COMMON ELEMENTS ── */
+  .slide-header {
+    padding: 22px 32px 16px;
+    background: var(--azul-oscuro);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .slide-header .badge {
+    background: var(--naranja);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    white-space: nowrap;
+  }
+  .slide-header h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--amarillo);
+    font-family: 'Fredoka One', sans-serif;
+    letter-spacing: .5px;
+  }
+
+  .slide-body {
+    flex: 1;
+    padding: 20px 28px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+  }
+  .slide-body::-webkit-scrollbar { width: 5px; }
+  .slide-body::-webkit-scrollbar-track { background: #f0f4f7; }
+  .slide-body::-webkit-scrollbar-thumb { background: #b0c8d4; border-radius: 4px; }
+
+  /* ── SLIDE 1: PORTADA ── */
+  .portada {
+    background: linear-gradient(145deg, var(--azul-oscuro) 0%, #1a3847 60%, #0e2430 100%);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 32px;
+    gap: 0;
+    overflow-y: auto;
+  }
+  .portada .celula-svg {
+    font-size: 5rem;
+    animation: pulse 2.5s infinite ease-in-out;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
+  .portada .materia-tag {
+    background: var(--naranja);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin: 14px 0 8px;
+    display: inline-block;
+  }
+  .portada h1 {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 2.4rem;
+    color: var(--amarillo);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .portada .leccion {
+    color: #b0cdd8;
+    font-size: .9rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .portada .mensaje {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(247,190,0,.3);
+    border-radius: 14px;
+    padding: 14px 24px;
+    color: #d4ecf5;
+    font-size: .95rem;
+    font-weight: 600;
+    max-width: 480px;
+    line-height: 1.5;
+  }
+  .portada .grado-badge {
+    margin-top: 16px;
+    background: var(--amarillo);
+    color: var(--azul-oscuro);
+    font-weight: 800;
+    font-size: .8rem;
+    padding: 4px 14px;
+    border-radius: 20px;
+    display: inline-block;
+  }
+
+  /* ── OBJETIVOS ── */
+  .obj-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--azul-claro);
+    border-left: 4px solid var(--naranja);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+  }
+  .obj-item .icon { font-size: 1.6rem; flex-shrink: 0; }
+  .obj-item p { font-size: .93rem; color: var(--azul-oscuro); font-weight: 600; line-height: 1.5; }
+
+  /* ── ACTIVACION ── */
+  .pregunta-prev {
+    background: linear-gradient(135deg, var(--azul-claro), #deeef7);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    border: 1px solid #c5dde8;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .pregunta-prev:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(36,75,90,.12); }
+  .pregunta-prev .q-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .pregunta-prev p { font-size: .93rem; color: var(--azul-oscuro); font-weight: 700; }
+  .pregunta-prev .q-num {
+    background: var(--naranja);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-bottom: 4px;
+    display: inline-block;
+  }
+
+  /* ── PALABRAS CLAVE ── */
+  .vocab-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+    border-top: 4px solid var(--amarillo);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .vocab-card .v-icon { font-size: 2rem; flex-shrink: 0; }
+  .vocab-card .v-term {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.15rem;
+    color: var(--naranja);
+    margin-bottom: 4px;
+  }
+  .vocab-card .v-def { font-size: .88rem; color: #3a5060; line-height: 1.5; }
+
+  /* ── CONTENIDO PRINCIPAL ── */
+  .content-block {
+    background: var(--gris);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--azul-oscuro);
+  }
+  .content-block h3 {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.05rem;
+    color: var(--azul-oscuro);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .content-block p, .content-block li {
+    font-size: .88rem;
+    color: #3a5060;
+    line-height: 1.6;
+  }
+  .content-block ul { padding-left: 18px; }
+  .content-block ul li { margin-bottom: 5px; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .info-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,.07);
+    border-bottom: 3px solid var(--naranja);
+  }
+  .info-card .ic-icon { font-size: 1.8rem; margin-bottom: 6px; }
+  .info-card .ic-label { font-size: .78rem; font-weight: 800; color: var(--azul-oscuro); text-transform: uppercase; letter-spacing: .5px; }
+  .info-card .ic-value { font-size: .85rem; color: #5a7080; margin-top: 4px; }
+
+  /* ── EXPLORACIÓN VISUAL ── */
+  .explore-area {
+    background: linear-gradient(135deg, #1a3847, var(--azul-oscuro));
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .explore-area h3 {
+    color: var(--amarillo);
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .explore-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 600px;
+  }
+  .explore-btn {
+    background: rgba(255,255,255,.12);
+    border: 1.5px solid rgba(247,190,0,.4);
+    border-radius: 12px;
+    padding: 14px 10px;
+    color: #fff;
+    cursor: pointer;
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    font-size: .82rem;
+    font-weight: 700;
+    transition: background .2s, transform .15s;
+  }
+  .explore-btn:hover, .explore-btn:focus { background: rgba(247,190,0,.2); transform: scale(1.04); outline: none; }
+  .explore-btn .e-icon { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+  .explore-popup {
+    display: none;
+    background: rgba(247,190,0,.15);
+    border: 1px solid var(--amarillo);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-top: 16px;
+    color: #d4f0ff;
+    font-size: .85rem;
+    font-weight: 600;
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    line-height: 1.5;
+    animation: fadeIn .25s ease;
+  }
+  .explore-popup.visible { display: block; }
+
+  /* ── ACTIVIDADES ── */
+  .activity-intro {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.1rem;
+    color: var(--azul-oscuro);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .quiz-question {
+    background: var(--gris);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+  }
+  .quiz-question .q-text {
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--azul-oscuro);
+    margin-bottom: 10px;
+  }
+  .opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 2px solid #d0dde5;
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    font-family: 'Nunito', sans-serif;
+    font-size: .85rem;
+    font-weight: 600;
+    color: #3a5060;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, transform .1s;
+  }
+  .opt-btn:hover { border-color: var(--naranja); background: #fff5ef; transform: translateX(3px); }
+  .opt-btn.correct { background: #e8f7ee; border-color: #2ecc71; color: #1a7a45; }
+  .opt-btn.wrong { background: #fdecea; border-color: #e74c3c; color: #922b21; }
+  .opt-btn:disabled { cursor: default; transform: none; }
+
+  .feedback-box {
+    display: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: .85rem;
+    font-weight: 700;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+  .feedback-box.show { display: block; animation: fadeIn .25s ease; }
+  .feedback-box.ok { background: #e8f7ee; color: #1a7a45; border-left: 4px solid #2ecc71; }
+  .feedback-box.fail { background: #fdecea; color: #922b21; border-left: 4px solid #e74c3c; }
+
+  .retry-btn {
+    display: none;
+    background: var(--naranja);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: .82rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background .2s;
+  }
+  .retry-btn:hover { background: #c0501a; }
+  .retry-btn.show { display: inline-block; }
+
+  /* ── JUEGO: ORDENAR PASOS ── */
+  .game-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .step-btn {
+    background: #fff;
+    border: 2px solid #d0dde5;
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--azul-oscuro);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color .2s, background .2s, transform .1s;
+  }
+  .step-btn:hover { border-color: var(--amarillo); background: #fffdf0; transform: translateX(3px); }
+  .step-btn.selected { background: #fffdf0; border-color: var(--amarillo); }
+  .step-btn.locked-correct { background: #e8f7ee; border-color: #2ecc71; cursor: default; }
+  .step-btn.locked-wrong { background: #fdecea; border-color: #e74c3c; cursor: default; }
+  .step-num {
+    background: var(--azul-oscuro);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 800;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .game-feedback {
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: .88rem;
+    font-weight: 700;
+    margin-top: 14px;
+    display: none;
+    line-height: 1.5;
+  }
+  .game-feedback.show { display: block; animation: fadeIn .25s ease; }
+  .game-feedback.ok { background: #e8f7ee; color: #1a7a45; border-left: 4px solid #2ecc71; }
+  .game-feedback.fail { background: #fdecea; color: #922b21; border-left: 4px solid #e74c3c; }
+
+  /* ── APLICACION PRACTICA ── */
+  .situacion-box {
+    background: linear-gradient(135deg, #fff8ee, #fff3e0);
+    border: 2px solid var(--amarillo);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .situacion-box .sit-title {
+    font-family: 'Fredoka One', sans-serif;
+    color: var(--naranja);
+    font-size: 1rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .situacion-box p { font-size: .9rem; color: #3a5060; line-height: 1.6; }
+
+  /* ── REPASO FINAL ── */
+  .repaso-counter {
+    text-align: center;
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--azul-oscuro);
+    margin-bottom: 14px;
+    background: var(--azul-claro);
+    padding: 8px;
+    border-radius: 8px;
+  }
+  #score-display {
+    font-size: 1.4rem;
+    font-family: 'Fredoka One', sans-serif;
+    color: var(--azul-oscuro);
+  }
+
+  /* ── METACOGNICION ── */
+  .meta-card {
+    background: var(--gris);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--amarillo);
+  }
+  .meta-card .meta-q {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1rem;
+    color: var(--azul-oscuro);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .meta-opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .meta-opt {
+    background: #fff;
+    border: 2px solid #c8d8e0;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: .83rem;
+    font-weight: 700;
+    color: var(--azul-oscuro);
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+  }
+  .meta-opt:hover, .meta-opt.picked { background: var(--amarillo); border-color: var(--amarillo); color: var(--azul-oscuro); }
+
+  /* ── CIERRE ── */
+  .cierre-slide {
+    background: linear-gradient(145deg, var(--azul-oscuro), #1a3847);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 32px;
+    gap: 0;
+    overflow-y: auto;
+  }
+  .cierre-slide .trophy { font-size: 5rem; animation: bounce 1s infinite alternate; }
+  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+  .cierre-slide h2 {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 2rem;
+    color: var(--amarillo);
+    margin: 16px 0 8px;
+  }
+  .cierre-slide p { color: #b0cdd8; font-size: .95rem; max-width: 400px; line-height: 1.6; }
+  .sello {
+    margin-top: 22px;
+    background: var(--naranja);
+    color: #fff;
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1rem;
+    padding: 10px 28px;
+    border-radius: 30px;
+    display: inline-block;
+    letter-spacing: .5px;
+    box-shadow: 0 4px 14px rgba(219,96,21,.4);
+  }
+
+  /* Section titles */
+  .section-title {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.35rem;
+    color: var(--azul-oscuro);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--naranja), transparent);
+    border-radius: 2px;
+  }
+
+  /* TF buttons */
+  .tf-group { display: flex; gap: 10px; margin-top: 10px; }
+  .tf-btn {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #d0dde5;
+    border-radius: 10px;
+    background: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: .9rem;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+  }
+  .tf-btn:hover { border-color: var(--naranja); }
+  .tf-btn.correct { background: #e8f7ee; border-color: #2ecc71; color: #1a7a45; }
+  .tf-btn.wrong { background: #fdecea; border-color: #e74c3c; color: #922b21; }
+</style>
+</head>
+<body>
+
+<!-- Navigation arrows -->
+<button class="nav-btn" id="btn-prev" onclick="navigate(-1)" aria-label="Anterior">&#8592;</button>
+<button class="nav-btn" id="btn-next" onclick="navigate(1)" aria-label="Siguiente">&#8594;</button>
+
+<div class="viewer">
+  <!-- Progress -->
+  <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 1 · PORTADA
+  ════════════════════════════════════════════════ -->
+  <div class="slide portada active" id="slide-1">
+    <div class="celula-svg">🔬</div>
+    <span class="materia-tag">Biología · 5° Bachillerato</span>
+    <h1>Metabolismo<br>Celular</h1>
+    <div class="leccion">Lección 3 · Unidad 2: Fisiología Celular</div>
+    <div class="mensaje">
+      ✨ Cada célula de tu cuerpo trabaja como una fábrica increíble.<br>
+      ¡Hoy descubrirás cómo transforma la energía para mantenerte vivo!
+    </div>
+    <div class="grado-badge">🎓 Colegio Escolaris · Modalidad Virtual</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 2 · OBJETIVOS
+  ════════════════════════════════════════════════ -->
+  <div class="slide" id="slide-2">
+    <div class="slide-header">
+      <span class="badge">Objetivos</span>
+      <h2>¿Qué aprenderé hoy?</h2>
+    </div>
+    <div class="slide-body">
+      <div class="section-title">🎯 Objetivos de aprendizaje</div>
+      <div class="obj-item">
+        <div class="icon">⚡</div>
+        <p>Explicar qué es el metabolismo celular y por qué es fundamental para la vida, diferenciando sus dos procesos principales: anabolismo y catabolismo.</p>
+      </div>
+      <div class="obj-item">
+        <div class="icon">🧬</div>
+        <p>Identificar las etapas de la respiración celular aerobia (glucólisis, ciclo de Krebs y fosforilación oxidativa) y su relación con la producción de ATP.</p>
+      </div>
+      <div class="obj-item">
+        <div class="icon">🌿</div>
+        <p>Relacionar el metabolismo celular con procesos cotidianos como el ejercicio físico, la alimentación y la salud humana.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 3 · ACTIVACIÓN DE CONOCIMIENTOS PREVIOS
+  ════════════════════════════════════════════════ -->
+  <div class="slide" id="slide-3">
+    <div class="slide-header">
+      <span class="badge">Activación</span>
+      <h2>¿Qué sabes ya?</h2>
+    </div>
+    <div class="slide-body">
+      <div class="section-title">💭 Reflexiona antes de comenzar</div>
+      <p style="font-size:.88rem;color:#5a7080;margin-bottom:16px;">Toca cada pregunta para pensar en tu respuesta. ¡No hay respuestas incorrectas aquí!</p>
+
+      <div class="pregunta-prev" onclick="this.style.background='#e0f0fa'">
+        <div class="q-icon">🏃</div>
+        <div>
+          <span class="q-num">Pregunta 1</span>
+          <p>Cuando corres, sientes que te cansas y respiras más rápido. ¿Por qué crees que tu cuerpo necesita más oxígeno durante el ejercicio?</p>
+        </div>
+      </div>
+      <div class="pregunta-prev" onclick="this.style.background='#e0f0fa'">
+        <div class="q-icon">🍎</div>
+        <div>
+          <span class="q-num">Pregunta 2</span>
+          <p>Sabes que los alimentos nos dan energía. ¿Dónde crees que ocurre ese proceso de transformar el alimento en energía que usan las células?</p>
+        </div>
+      </div>
+      <div class="pregunta-prev" onclick="this.style.background='#e0f0fa'">
+        <div class="q-icon">🌱</div>
+        <div>
+          <span class="q-num">Pregunta 3</span>
+          <p>Las plantas fabrican su propio alimento usando la luz solar. ¿Cómo crees que se compara ese proceso con la forma en que los animales obtenemos energía?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 4 · PALABRAS CLAVE 1
+  ════════════════════════════════════════════════ -->
+  <div class="slide" id="slide-4">
+    <div class="slide-header">
+      <span class="badge">Vocabulario</span>
+      <h2>Palabras clave – Parte 1</h2>
+    </div>
+    <div class="slide-body">
+      <div class="section-title">📖 Conceptos esenciales</div>
+      <div class="vocab-card">
+        <div class="v-icon">⚗️</div>
+        <div>
+          <div class="v-term">Metabolismo</div>
+          <div class="v-def">Conjunto de todas las reacciones químicas que ocurren dentro de una célula para mantener la vida. Incluye desde la producción de energía hasta la síntesis de moléculas necesarias para crecer y repararse.</div>
+        </div>
+      </div>
+      <div class="vocab-card">
+        <div class="v-icon">🏗️</div>
+        <div>
+          <div class="v-term">Anabolismo</div>
+          <div class="v-def">Conjunto de reacciones de <strong>síntesis</strong>: la célula usa energía para construir moléculas complejas a partir de moléculas simples (p. ej., fabricar proteínas, lípidos o ADN). Es un proceso que <em>requiere</em> energía.</div>
+        </div>
+      </div>
+      <div class="vocab-card">
+        <div class="v-icon">🔥</div>
+        <div>
+          <div class="v-term">Catabolismo</div>
+          <div class="v-def">Conjunto de reacciones de <strong>degradación</strong>: la célula rompe moléculas complejas (como glucosa o grasas) en moléculas más simples y <em>libera energía</em> en el proceso (p. ej., la respiración celular).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 5 · PALABRAS CLAVE 2
+  ════════════════════════════════════════════════ -->
+  <div class="slide" id="slide-5">
+    <div class="slide-header">
+      <span class="badge">Vocabulario</span>
+      <h2>Palabras clave – Parte 2</h2>
+    </div>
+    <div class="slide-body">
+      <div class="section-title">📖 Más conceptos esenciales</div>
+      <div class="vocab-card">
+        <div class="v-icon">🔋</div>
+        <div>
+          <div class="v-term">ATP (Adenosín Trifosfato)</div>
+          <div class="v-def">La "moneda energética" universal de la célula. Es la molécula que almacena y transporta energía química dentro de la célula. Cuando se rompe un enlace fosfato (ATP → ADP + Pᵢ), se libera energía utilizable.</div>
+        </div>
+      </div>
+      <div class="vocab-card">
+        <div class="v-icon">💨</div>
+        <div>
+          <div class="v-term">Respiración Celular</div>
+          <div class="v-def">Proceso catabólico principal por el que las células oxidan (queman) glucosa en presencia de oxígeno para producir ATP, CO₂ y agua. Ocurre principalmente en las mitocondrias. Ecuación global: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + ATP.</div>
+        </div>
+      </div>
+      <div class="vocab-card">
+        <div class="v-icon">🏭</div>
+        <div>
+          <div class="v-term">Mitocondria</div>
+          <div class="v-def">Orgánelo celular conocido como la "central energética" de la célula. Es el lugar donde se llevan a cabo la mayor parte de las etapas de la respiración celular aerobia y se produce la mayor cantidad de ATP.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 6 · CONTENIDO: ¿QUÉ ES EL METABOLISMO?
+  ════════════════════════════════════════════════ -->
+  <div class="slide" id="slide-6">
+    <div class="slide-header">
+      <span class="badge">Contenido</span>
+      <h2>¿Qué es el Metabolismo Celular?</h2>
+    </div>
+    <div class="slide-body">
+      <div class="content-block">
+        <h3>⚗️ Definición y características</h3>
+        <p>El metabolismo celular es el conjunto de todas las reacciones bioquímicas que mantienen a la célula viva. Estas reacciones son catalizadas por <strong>enzimas</strong> (proteínas especializadas) y ocurren de forma ordenada, formando <strong>rutas metabólicas</strong>.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="ic-icon">🏗️</div>
+          <div class="ic-label">Anabolismo</div>
+          <div class="ic-value">Construye moléculas. Consume energía (ATP).</div>
+        </div>
+        <div class="info-card">
+          <div class="ic-icon">🔥</div>
+          <div class="ic-label">Catabolismo</div>
+          <div class="ic-value">Degrada moléculas. Libera energía (ATP).</div>
+        </div>
+      </div>
+      <div class="content-block">
+        <h3>⚖️ Equilibrio metabólico</h3>
+        <p>Ambos procesos ocurren simultáneamente y de forma coordinada. Mientras el catabolismo produce ATP, el anabolismo usa ese ATP para construir las estructuras necesarias para la célula. Este balance es esencial para la homeostasis celular.</p>
+      </div>
+      <div class="content-block">
+        <h3>🔑 Importancia del ATP</h3>
+        <p>El ATP actúa como enlace entre el anabolismo y el catabolismo. Las reacciones catabólicas producen ATP; las anabólicas lo consumen. Sin ATP, la célula no puede realizar ninguna función vital.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 7 · CONTENIDO: RESPIRACIÓN CELULAR – VISIÓN GENERAL
+  ════════════════════════════════════════════════ -->
+  <div class="slide" id="slide-7">
+    <div class="slide-header">
+      <span class="badge">Contenido</span>
+      <h2>Respiración Celular – Visión General</h2>
+    </div>
+    <div class="slide-body">
+      <div class="content-block">
+        <h3>💨 ¿Qué es la respiración celular aerobia?</h3>
+        <p>Es el proceso por el que la glucosa se oxida completamente en presencia de O₂ para producir energía en forma de ATP. Es el proceso catabólico más eficiente en los organismos eucariontes.</p>
+      </div>
+      <div class="content-block" style="border-left-color: var(--naranja); background: #fff8f5;">
+        <h3>🧮 Ecuación global</h3>
+        <p style="font-size:.95rem; font-weight:800; color:var(--azul-oscuro); margin:8px 0;">C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + ~36–38 ATP</p>
+        <p style="font-size:.82rem; color:#5a7080;">Una sola molécula de glucosa puede generar entre 36 y 38 moléculas de ATP.</p>
+      </div>
+      <div class="content-block">
+        <h3>📍 Las 3 etapas principales</h3>
+        <ul>
+          <li><strong>1. Glucólisis</strong> — en el citoplasma. Produce 2 ATP y 2 piruvatos.</li>
+          <li><strong>2. Ciclo de Krebs</strong> — en la matriz mitocondrial. Produce más portadores de electrones (NADH, FADH₂).</li>
+          <li><strong>3. Fosforilación oxidativa</strong> — en la membrana interna mitocondrial. Produce la mayor cantidad de ATP (~32–34 moléculas).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 8 · CONTENIDO: ETAPAS DETALLADAS
+  ════════════════════════════════════════════════ -->
+  <div class="slide" id="slide-8">
+    <div class="slide-header">
+      <span class="badge">Contenido</span>
+      <h2>Etapas de la Respiración Celular</h2>
+    </div>
+    <div class="slide-body">
+      <div class="content-block" style="border-left-color: #3498db;">
+        <h3>1️⃣ Glucólisis <span style="font-size:.75rem;font-weight:600;color:#5a7080;">(citoplasma)</span></h3>
+        <p>La glucosa (6C) se divide en dos moléculas de piruvato (3C). <strong>No requiere oxígeno.</strong> Produce neto: <strong>2 ATP</strong> y 2 NADH. Es la ruta más antigua evolutivamente.</p>
+      </div>
+      <div class="content-block" style="border-left-color: var(--naranja);">
+        <h3>2️⃣ Ciclo de Krebs <span style="font-size:.75rem;font-weight:600;color:#5a7080;">(matriz mitocondrial)</span></h3>
+        <p>El piruvato se convierte en Acetil-CoA (2C) y entra al ciclo. Se oxida completamente, liberando <strong>CO₂</strong> y produciendo <strong>6 NADH, 2 FADH₂ y 2 ATP</strong> por molécula de glucosa. También se llama ciclo del ácido cítrico.</p>
+      </div>
+      <div class="content-block" style="border-left-color: #e74c3c;">
+        <h3>3️⃣ Fosforilación Oxidativa <span style="font-size:.75rem;font-weight:600;color:#5a7080;">(membrana interna mitocondrial)</span></h3>
+        <p>Los electrones de NADH y FADH₂ pasan por la <strong>cadena de transporte de electrones</strong>. Esto bombeará H⁺ y permite a la <strong>ATP sintasa</strong> generar ~<strong>32–34 ATP</strong>. El O₂ es el aceptor final de electrones, formando H₂O.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 9 · EXPLORACIÓN VISUAL
+  ════════════════════════════════════════════════ -->
+  <div class="slide" id="slide-9">
+    <div class="slide-header">
+      <span class="badge">Exploración</span>
+      <h2>Explora la Mitocondria</h2>
+    </div>
+    <div class="slide-body">
+      <p style="font-size:.88rem;color:#5a7080;margin-bottom:14px;">Toca cada parte de la mitocondria para descubrir su función. 👇</p>
+      <div class="explore-area">
+        <h3>🔬 La Central Energética de la Célula</h3>
+        <div class="explore-grid">
+          <button class="explore-btn" onclick="showExplore('mext','🌀 Membrana Externa: Capa protectora permeable a moléculas pequeñas. Separa la mitocondria del citoplasma celular.')">
+            <span class="e-icon">🛡️</span>Membrana externa
+          </button>
+          <button class="explore-btn" onclick="showExplore('mext','🏔️ Membrana Interna: Altamente plegada en crestas. Aquí se ubican los complejos proteicos de la cadena de transporte de electrones y la ATP sintasa. ¡Produce la mayoría del ATP!')">
+            <span class="e-icon">🏔️</span>Membrana interna
+          </button>
+          <button class="explore-btn" onclick="showExplore('mext','💧 Matriz Mitocondrial: Espacio interno donde ocurre el Ciclo de Krebs. Contiene enzimas, ADN mitocondrial propio y ribosomas.')">
+            <span class="e-icon">💧</span>Matriz mitocondrial
+          </button>
+          <button class="explore-btn" onclick="showExplore('mext','⚡ ATP Sintasa: Enzima en la membrana interna. Usa el flujo de iones H⁺ para ensamblar ATP a partir de ADP + Pᵢ. Funciona como una turbina molecular.')">
+            <span class="e-icon">⚡</span>ATP Sintasa
+          </button>
+          <button class="explore-btn" onclick="showExplore('mext','🔗 Crestas Mitocondriales: Pliegues de la membrana interna que aumentan enormemente la superficie disponible para las reacciones de fosforilación oxidativa.')">
+            <span class="e-icon">🔗</span>Crestas
+          </button>
+          <button class="explore-btn" onclick="showExplore('mext','🧬 ADN Mitocondrial: La mitocondria posee su propio material genético circular, evidencia de su origen como bacteria endosimbionte hace ~2.000 millones de años.')">
+            <span class="e-icon">🧬</span>ADN Mitocondrial
+          </button>
+        </div>
+        <div class="explore-popup" id="mext"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 10 · ACTIVIDAD DE COMPRENSIÓN
+  ════════════════════════════════════════════════ -->
+  <div class="slide" id="slide-10">
+    <div class="slide-header">
+      <span class="badge">Actividad</span>
+      <h2>Comprueba tu comprensión</h2>
+    </div>
+    <div class="slide-body">
+      <div class="activity-intro">📝 Selección múltiple — elige la respuesta correcta</div>
+
+      <!-- Q1 -->
+      <div class="quiz-question" id="qq1">
+        <div class="q-text">1. ¿Cuál es la función principal del ATP en el metabolismo celular?</div>
+        <button class="opt-btn" onclick="checkOpt(this,'qq1',false)">A) Transportar oxígeno a las células</button>
+        <button class="opt-btn" onclick="checkOpt(this,'qq1',true)">B) Almacenar y transferir energía química utilizable por la célula</button>
+        <button class="opt-btn" onclick="checkOpt(this,'qq1',false)">C) Catalizar todas las reacciones del metabolismo</button>
+        <button class="opt-btn" onclick="checkOpt(this,'qq1',false)">D) Construir las proteínas del citoplasma</button>
+        <div class="feedback-box" id="fb-qq1"></div>
+        <button class="retry-btn" id="retry-qq1" onclick="resetQ('qq1')">🔄 Intentar de nuevo</button>
+      </div>
+
+      <!-- Q2 -->
+      <div class="quiz-question" id="qq2">
+        <div class="q-text">2. ¿En qué parte de la célula ocurre la glucólisis?</div>
+        <button class="opt-btn" onclick="checkOpt(this,'qq2',false)">A) En el núcleo celular</button>
+        <button class="opt-btn" onclick="checkOpt(this,'qq2',false)">B) En la membrana interna de la mitocondria</button>
+        <button class="opt-btn" onclick="checkOpt(this,'qq2',true)">C) En el citoplasma (citosol)</button>
+        <button class="opt-btn" onclick="checkOpt(this,'qq2',false)">D) En el retículo endoplasmático</button>
+        <div class="feedback-box" id="fb-qq2"></div>
+        <button class="retry-btn" id="retry-qq2" onclick="resetQ('qq2')">🔄 Intentar de nuevo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 11 · MÁS COMPRENSIÓN (V/F)
+  ════════════════════════════════════════════════ -->
+  <div class="slide" id="slide-11">
+    <div class="slide-header">
+      <span class="badge">Actividad</span>
+      <h2>¿Verdadero o Falso?</h2>
+    </div>
+    <div class="slide-body">
+      <div class="activity-intro">✅ Evalúa cada afirmación</div>
+
+      <div class="quiz-question" id="vtf1">
+        <div class="q-text">📌 "El anabolismo es un proceso que libera energía al degradar moléculas complejas."</div>
+        <div class="tf-group">
+          <button class="tf-btn" onclick="checkTF(this,'vtf1',false)">✅ Verdadero</button>
+          <button class="tf-btn" onclick="checkTF(this,'vtf1',true)">❌ Falso</button>
+        </div>
+        <div class="feedback-box" id="fb-vtf1"></div>
+        <button class="retry-btn" id="retry-vtf1" onclick="resetQ('vtf1')">🔄 Intentar de nuevo</button>
+      </div>
+
+      <div class="quiz-question" id="vtf2">
+        <div class="q-text">📌 "La fosforilación oxidativa produce la mayor cantidad de ATP durante la respiración celular aerobia."</div>
+        <div class="tf-group">
+          <button class="tf-btn" onclick="checkTF(this,'vtf2',true)">✅ Verdadero</button>
+          <button class="tf-btn" onclick="checkTF(this,'vtf2',false)">❌ Falso</button>
+        </div>
+        <div class="feedback-box" id="fb-vtf2"></div>
+        <button class="retry-btn" id="retry-vtf2" onclick="resetQ('vtf2')">🔄 Intentar de nuevo</button>
+      </div>
+
+      <div class="quiz-question" id="vtf3">
+        <div class="q-text">📌 "El ciclo de Krebs requiere oxígeno directamente para funcionar."</div>
+        <div class="tf-group">
+          <button class="tf-btn" onclick="checkTF(this,'vtf3',false)">✅ Verdadero</button>
+          <button class="tf-btn" onclick="checkTF(this,'vtf3',true)">❌ Falso</button>
+        </div>
+        <div class="feedback-box" id="fb-vtf3"></div>
+        <button class="retry-btn" id="retry-vtf3" onclick="resetQ('vtf3')">🔄 Intentar de nuevo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 12 · JUEGO: ORDENAR ETAPAS
+  ════════════════════════════════════════════════ -->
+  <div class="slide" id="slide-12">
+    <div class="slide-header">
+      <span class="badge">🎮 Juego</span>
+      <h2>¡Ordena las Etapas!</h2>
+    </div>
+    <div class="slide-body">
+      <div class="activity-intro">🔢 Selecciona las etapas EN ORDEN (de la 1.ª a la 3.ª) según la respiración celular aerobia</div>
+      <div class="game-steps" id="game-container">
+        <button class="step-btn" id="gb-krebs" onclick="gameSelect(this,'krebs')">
+          <span class="step-num" id="sn-krebs">?</span>
+          🔄 Ciclo de Krebs
+        </button>
+        <button class="step-btn" id="gb-fosfo" onclick="gameSelect(this,'fosfo')">
+          <span class="step-num" id="sn-fosfo">?</span>
+          ⚡ Fosforilación Oxidativa
+        </button>
+        <button class="step-btn" id="gb-gluco" onclick="gameSelect(this,'gluco')">
+          <span class="step-num" id="sn-gluco">?</span>
+          🍬 Glucólisis
+        </button>
+      </div>
+      <div class="game-feedback" id="game-feedback"></div>
+      <button class="retry-btn" id="game-retry" onclick="resetGame()">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 13 · APLICACIÓN PRÁCTICA
+  ════════════════════════════════════════════════ -->
+  <div class="slide" id="slide-13">
+    <div class="slide-header">
+      <span class="badge">Aplicación</span>
+      <h2>Conecta con tu vida</h2>
+    </div>
+    <div class="slide-body">
+      <div class="situacion-box">
+        <div class="sit-title">🏋️ Situación cotidiana</div>
+        <p>Alejandra es una estudiante de bachillerato que practica fútbol. Durante un partido intenso de 90 minutos, nota que sus músculos se fatigan, siente ardor en las piernas y su respiración se acelera notablemente. Al terminar, se siente agotada pero en pocos minutos de descanso comienza a recuperarse.</p>
+      </div>
+
+      <div class="quiz-question" id="apq1">
+        <div class="q-text">¿Qué le ocurre metabólicamente a los músculos de Alejandra durante el ejercicio intenso?</div>
+        <button class="opt-btn" onclick="checkOpt(this,'apq1',false)">A) Sus células musculares dejan de producir ATP para ahorrar energía</button>
+        <button class="opt-btn" onclick="checkOpt(this,'apq1',true)">B) Las células realizan más respiración celular para producir el ATP extra que los músculos necesitan; si el O₂ no es suficiente, ocurre también fermentación láctica que genera ácido láctico (causante del ardor)</button>
+        <button class="opt-btn" onclick="checkOpt(this,'apq1',false)">C) El anabolismo se acelera para construir nuevas proteínas durante el ejercicio</button>
+        <button class="opt-btn" onclick="checkOpt(this,'apq1',false)">D) Las mitocondrias se trasladan al núcleo para obtener más instrucciones genéticas</button>
+        <div class="feedback-box" id="fb-apq1"></div>
+        <button class="retry-btn" id="retry-apq1" onclick="resetQ('apq1')">🔄 Intentar de nuevo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 14 · REPASO FINAL
+  ════════════════════════════════════════════════ -->
+  <div class="slide" id="slide-14">
+    <div class="slide-header">
+      <span class="badge">Repaso</span>
+      <h2>Repaso Final</h2>
+    </div>
+    <div class="slide-body">
+      <div class="repaso-counter">Tu puntuación: <span id="score-display">0 / 4</span></div>
+
+      <!-- R1 -->
+      <div class="quiz-question" id="rq1">
+        <div class="q-text">1. El proceso metabólico que construye moléculas complejas consumiendo energía es:</div>
+        <button class="opt-btn" onclick="checkRepaso(this,'rq1',false,'Incorrecto. El catabolismo <em>degrada</em> moléculas y libera energía.')">A) Catabolismo</button>
+        <button class="opt-btn" onclick="checkRepaso(this,'rq1',true,'¡Correcto! 🎉 El anabolismo usa energía (ATP) para construir moléculas complejas como proteínas o ADN.')">B) Anabolismo</button>
+        <button class="opt-btn" onclick="checkRepaso(this,'rq1',false,'Incorrecto. La glucólisis es una etapa del catabolismo, no del anabolismo constructivo.')">C) Glucólisis</button>
+        <div class="feedback-box" id="fb-rq1"></div>
+        <button class="retry-btn" id="retry-rq1" onclick="resetRepaso('rq1')">🔄 Intentar de nuevo</button>
+      </div>
+
+      <!-- R2 -->
+      <div class="quiz-question" id="rq2">
+        <div class="q-text">2. ¿Cuántas moléculas de ATP produce aproximadamente en total la respiración celular aerobia de UNA molécula de glucosa?</div>
+        <button class="opt-btn" onclick="checkRepaso(this,'rq2',false,'Incorrecto. Solo 2 ATP provienen de la glucólisis. El proceso completo produce mucho más.')">A) 2 ATP</button>
+        <button class="opt-btn" onclick="checkRepaso(this,'rq2',false,'Incorrecto. La glucólisis produce 2 y el ciclo de Krebs otros 2, pero la fosforilación oxidativa genera muchos más.')">B) 4 ATP</button>
+        <button class="opt-btn" onclick="checkRepaso(this,'rq2',true,'¡Excelente! 🎉 La respiración aerobia completa produce aproximadamente 36–38 ATP por molécula de glucosa.')">C) 36–38 ATP</button>
+        <button class="opt-btn" onclick="checkRepaso(this,'rq2',false,'Incorrecto. Aunque la fermentación produce ATP, no es tan eficiente como la respiración aerobia completa.')">D) 2 ATP (solo fermentación)</button>
+        <div class="feedback-box" id="fb-rq2"></div>
+        <button class="retry-btn" id="retry-rq2" onclick="resetRepaso('rq2')">🔄 Intentar de nuevo</button>
+      </div>
+
+      <!-- R3 -->
+      <div class="quiz-question" id="rq3">
+        <div class="q-text">3. La ATP sintasa se encuentra en la _____ de la mitocondria.</div>
+        <button class="opt-btn" onclick="checkRepaso(this,'rq3',false,'Incorrecto. La membrana externa es permeable y no contiene la ATP sintasa.')">A) Membrana externa</button>
+        <button class="opt-btn" onclick="checkRepaso(this,'rq3',true,'¡Correcto! 🎉 La ATP sintasa está en la membrana interna mitocondrial, donde usa el gradiente de H⁺ para producir ATP.')">B) Membrana interna (crestas)</button>
+        <button class="opt-btn" onclick="checkRepaso(this,'rq3',false,'Incorrecto. La matriz es donde ocurre el Ciclo de Krebs, no donde se localiza la ATP sintasa.')">C) Matriz mitocondrial</button>
+        <div class="feedback-box" id="fb-rq3"></div>
+        <button class="retry-btn" id="retry-rq3" onclick="resetRepaso('rq3')">🔄 Intentar de nuevo</button>
+      </div>
+
+      <!-- R4 -->
+      <div class="quiz-question" id="rq4">
+        <div class="q-text">4. El CO₂ que exhalamos al respirar proviene principalmente de:</div>
+        <button class="opt-btn" onclick="checkRepaso(this,'rq4',false,'Incorrecto. La glucólisis produce piruvato, no CO₂ directamente.')">A) La glucólisis en el citoplasma</button>
+        <button class="opt-btn" onclick="checkRepaso(this,'rq4',true,'¡Muy bien! 🎉 El CO₂ se libera durante la conversión del piruvato a Acetil-CoA y durante el Ciclo de Krebs en la mitocondria.')">B) El ciclo de Krebs y la oxidación del piruvato en la mitocondria</button>
+        <button class="opt-btn" onclick="checkRepaso(this,'rq4',false,'Incorrecto. La fosforilación oxidativa produce agua (H₂O), no CO₂.')">C) La fosforilación oxidativa</button>
+        <div class="feedback-box" id="fb-rq4"></div>
+        <button class="retry-btn" id="retry-rq4" onclick="resetRepaso('rq4')">🔄 Intentar de nuevo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 15 · METACOGNICIÓN
+  ════════════════════════════════════════════════ -->
+  <div class="slide" id="slide-15">
+    <div class="slide-header">
+      <span class="badge">Reflexión</span>
+      <h2>¿Qué aprendí hoy?</h2>
+    </div>
+    <div class="slide-body">
+      <div class="section-title">🧠 Metacognición</div>
+      <p style="font-size:.88rem;color:#5a7080;margin-bottom:18px;">Toca las opciones que mejor representen tu experiencia de aprendizaje hoy.</p>
+
+      <div class="meta-card">
+        <div class="meta-q">💡 El concepto más importante que aprendí hoy fue:</div>
+        <div class="meta-opts">
+          <button class="meta-opt" onclick="toggleMeta(this)">Qué es el metabolismo</button>
+          <button class="meta-opt" onclick="toggleMeta(this)">Anabolismo vs Catabolismo</button>
+          <button class="meta-opt" onclick="toggleMeta(this)">Las etapas de la respiración celular</button>
+          <button class="meta-opt" onclick="toggleMeta(this)">La función del ATP</button>
+          <button class="meta-opt" onclick="toggleMeta(this)">El papel de la mitocondria</button>
+        </div>
+      </div>
+
+      <div class="meta-card">
+        <div class="meta-q">🤔 Algo que todavía me resulta confuso o quiero profundizar:</div>
+        <div class="meta-opts">
+          <button class="meta-opt" onclick="toggleMeta(this)">La cadena de transporte de electrones</button>
+          <button class="meta-opt" onclick="toggleMeta(this)">Cómo se produce exactamente el ATP</button>
+          <button class="meta-opt" onclick="toggleMeta(this)">La fermentación láctica</button>
+          <button class="meta-opt" onclick="toggleMeta(this)">Las diferencias entre rutas metabólicas</button>
+          <button class="meta-opt" onclick="toggleMeta(this)">Todo está claro 😊</button>
+        </div>
+      </div>
+
+      <div class="meta-card">
+        <div class="meta-q">⭐ Mi nivel de comprensión al finalizar esta lección es:</div>
+        <div class="meta-opts">
+          <button class="meta-opt" onclick="toggleMeta(this)">🌱 Apenas entendí lo básico</button>
+          <button class="meta-opt" onclick="toggleMeta(this)">📘 Entendí la mayor parte</button>
+          <button class="meta-opt" onclick="toggleMeta(this)">🏆 Lo entendí muy bien</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SLIDE 16 · CIERRE Y RECONOCIMIENTO
+  ════════════════════════════════════════════════ -->
+  <div class="slide cierre-slide" id="slide-16">
+    <div class="trophy">🏆</div>
+    <h2>¡Lección Completada!</h2>
+    <p>Hoy descubriste cómo las células transforman la glucosa en ATP mediante el metabolismo. Conociste el anabolismo, el catabolismo, la glucólisis, el ciclo de Krebs y la fosforilación oxidativa. ¡Tu mente científica creció hoy!</p>
+    <div class="sello">✅ Lección 3 · Metabolismo Celular · Completada</div>
+    <p style="margin-top:18px;font-size:.8rem;color:#7a9eb0;">Biología · 5° Bachillerato · Colegio Escolaris</p>
+  </div>
+
+  <!-- Slide counter -->
+  <div class="slide-counter" id="slide-counter">Diapositiva 1 de 16</div>
+</div>
+
+<script>
+  // ── State ──
+  let current = 1;
+  const total = 16;
+  let repasoScore = 0;
+  let repasoAnswered = {};
+  let gameOrder = [];
+  const correctOrder = ['gluco','krebs','fosfo'];
+
+  // ── Navigation ──
+  function navigate(dir) {
+    const next = current + dir;
+    if (next < 1 || next > total) return;
+    document.getElementById('slide-' + current).classList.remove('active');
+    current = next;
+    document.getElementById('slide-' + current).classList.add('active');
+    document.getElementById('slide-counter').textContent = 'Diapositiva ' + current + ' de ' + total;
+    document.getElementById('progress').style.width = ((current / total) * 100) + '%';
+    document.getElementById('btn-prev').style.opacity = current === 1 ? '.3' : '1';
+    document.getElementById('btn-next').style.opacity = current === total ? '.3' : '1';
+  }
+
+  // Init
+  document.getElementById('progress').style.width = ((1 / total) * 100) + '%';
+  document.getElementById('btn-prev').style.opacity = '.3';
+
+  // ── Explore ──
+  function showExplore(id, text) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.classList.add('visible');
+  }
+
+  // ── Quiz helpers ──
+  function lockQuestion(qid) {
+    const q = document.getElementById(qid);
+    q.querySelectorAll('.opt-btn, .tf-btn').forEach(b => b.disabled = true);
+  }
+  function showFeedback(fbid, ok, msg) {
+    const fb = document.getElementById('fb-' + fbid);
+    fb.innerHTML = (ok ? '✅ ' : '❌ ') + msg;
+    fb.className = 'feedback-box show ' + (ok ? 'ok' : 'fail');
+    if (!ok) {
+      const rb = document.getElementById('retry-' + fbid);
+      if (rb) rb.classList.add('show');
+    }
+  }
+
+  // ── Comprehension quiz ──
+  function checkOpt(btn, qid, correct) {
+    lockQuestion(qid);
+    btn.classList.add(correct ? 'correct' : 'wrong');
+    if (correct) {
+      showFeedback(qid, true, '¡Excelente respuesta! El ATP es la principal molécula de transferencia de energía en todas las células vivas.');
+    } else {
+      showFeedback(qid, false, 'Esa no es la opción correcta. Recuerda: el ATP almacena y transfiere energía química. Lee de nuevo la diapositiva de vocabulario e intenta otra vez.');
+    }
+  }
+  function resetQ(qid) {
+    const q = document.getElementById(qid);
+    q.querySelectorAll('.opt-btn, .tf-btn').forEach(b => { b.disabled = false; b.className = b.classList.contains('tf-btn') ? 'tf-btn' : 'opt-btn'; });
+    document.getElementById('fb-' + qid).className = 'feedback-box';
+    const rb = document.getElementById('retry-' + qid);
+    if (rb) rb.classList.remove('show');
+  }
+
+  // ── True / False ──
+  const tfMessages = {
+    vtf1: { T: 'Incorrecto ❌ El anabolismo <strong>construye</strong> moléculas consumiendo energía. El proceso que libera energía al degradar moléculas es el <strong>catabolismo</strong>.', F: '¡Correcto! ✅ El anabolismo es el proceso de síntesis y <strong>consume</strong> energía. Es el catabolismo el que degrada y libera energía.' },
+    vtf2: { T: '¡Correcto! ✅ La fosforilación oxidativa produce aproximadamente 32–34 de los 36–38 ATP totales, gracias a la cadena de transporte de electrones y la ATP sintasa.', F: 'Incorrecto ❌ La fosforilación oxidativa sí produce la mayor cantidad de ATP. Revisa la diapositiva de etapas.' },
+    vtf3: { T: 'Incorrecto ❌ El Ciclo de Krebs <strong>no</strong> usa O₂ directamente. El oxígeno es el aceptor final de electrones en la fosforilación oxidativa, no en el Ciclo de Krebs.', F: '¡Correcto! ✅ El Ciclo de Krebs es aerobio en contexto general, pero no usa O₂ directamente. El O₂ actúa en la cadena de transporte de electrones.' }
+  };
+  function checkTF(btn, qid, correct) {
+    lockQuestion(qid);
+    btn.classList.add(correct ? 'correct' : 'wrong');
+    const isTrue = btn.textContent.includes('Verdadero');
+    const msg = isTrue ? tfMessages[qid].T : tfMessages[qid].F;
+    showFeedback(qid, correct, msg);
+  }
+
+  // ── Application quiz ──
+  function checkOpt(btn, qid, correct) {
+    lockQuestion(qid);
+    btn.classList.add(correct ? 'correct' : 'wrong');
+    const msgs = {
+      qq1: { ok: '¡Excelente! El ATP es la "moneda energética" universal de la célula: almacena energía y la transfiere donde se necesita.', fail: 'No es correcta. Recuerda que las enzimas catalizan las reacciones, el oxígeno lo transporta la hemoglobina, y son los ribosomas quienes sintetizan proteínas. El ATP almacena y transfiere energía.' },
+      qq2: { ok: '¡Correcto! La glucólisis ocurre en el citosol (citoplasma), sin necesidad de mitocondrias, y por eso es posible incluso sin oxígeno.', fail: 'Incorrecto. La glucólisis no ocurre en el núcleo ni en la mitocondria; es un proceso del citoplasma. Revisa la diapositiva de etapas.' },
+      apq1: { ok: '¡Excelente análisis! 🎉 Durante el ejercicio intenso se acelera la respiración celular y, si el O₂ escasea, ocurre fermentación láctica que produce ácido láctico, causante del ardor muscular. Al descansar, el O₂ regresa y el ácido láctico se metaboliza.', fail: 'No es la más completa. Piensa en qué necesitan los músculos para contraerse y qué ocurre cuando el oxígeno no alcanza para toda la demanda de energía.' },
+      rq1: {}, rq2: {}, rq3: {}, rq4: {}
+    };
+    if (msgs[qid]) {
+      const m = correct ? msgs[qid].ok : msgs[qid].fail;
+      if (m) showFeedback(qid, correct, m);
+    }
+  }
+
+  // ── Repaso ──
+  const repasoFeedback = {
+    rq1: { ok: '¡Correcto! 🎉 El anabolismo usa energía (ATP) para construir moléculas complejas como proteínas o ADN.', fail: 'No es correcta. El catabolismo degrada moléculas y libera energía. El anabolismo construye moléculas y consume energía.' },
+    rq2: { ok: '¡Excelente! 🎉 La respiración aerobia completa produce aproximadamente 36–38 ATP por molécula de glucosa.', fail: 'Revisa: la glucólisis da 2 ATP, el ciclo de Krebs da 2 ATP, y la fosforilación oxidativa da ~32–34 ATP. Total: ~36–38 ATP.' },
+    rq3: { ok: '¡Correcto! 🎉 La ATP sintasa está en la membrana interna mitocondrial, donde usa el gradiente de H⁺ para producir ATP.', fail: 'Recuerda: la ATP sintasa se localiza específicamente en la membrana interna (crestas) de la mitocondria.' },
+    rq4: { ok: '¡Muy bien! 🎉 El CO₂ se libera durante la conversión del piruvato a Acetil-CoA y durante el Ciclo de Krebs en la mitocondria.', fail: 'El CO₂ se produce principalmente en la mitocondria, durante la conversión del piruvato y el Ciclo de Krebs, no en la glucólisis ni en la fosforilación oxidativa.' }
+  };
+  function checkRepaso(btn, qid, correct, customMsg) {
+    if (repasoAnswered[qid]) return;
+    repasoAnswered[qid] = true;
+    lockQuestion(qid);
+    btn.classList.add(correct ? 'correct' : 'wrong');
+    const fb = repasoFeedback[qid];
+    const msg = correct ? fb.ok : fb.fail;
+    showFeedback(qid, correct, msg);
+    if (correct) {
+      repasoScore++;
+      document.getElementById('score-display').textContent = repasoScore + ' / 4';
+    }
+  }
+  function resetRepaso(qid) {
+    if (!repasoAnswered[qid]) return;
+    repasoAnswered[qid] = false;
+    resetQ(qid);
+  }
+
+  // ── Game: order stages ──
+  const gameCorrectOrder = ['gluco','krebs','fosfo'];
+  function gameSelect(btn, key) {
+    if (btn.disabled) return;
+    if (gameOrder.includes(key)) return;
+    gameOrder.push(key);
+    const stepNum = gameOrder.length;
+    document.getElementById('sn-' + key).textContent = stepNum;
+    btn.classList.add('selected');
+
+    if (gameOrder.length === 3) {
+      evaluateGame();
+    }
+  }
+  function evaluateGame() {
+    const correct = JSON.stringify(gameOrder) === JSON.stringify(gameCorrectOrder);
+    const fb = document.getElementById('game-feedback');
+    if (correct) {
+      ['gluco','krebs','fosfo'].forEach(k => {
+        document.getElementById('gb-' + k).classList.remove('selected');
+        document.getElementById('gb-' + k).classList.add('locked-correct');
+        document.getElementById('gb-' + k).disabled = true;
+      });
+      fb.className = 'game-feedback show ok';
+      fb.innerHTML = '🎉 ¡Perfecto! El orden correcto es:<br><strong>1. Glucólisis</strong> (citoplasma) → <strong>2. Ciclo de Krebs</strong> (matriz mitocondrial) → <strong>3. Fosforilación Oxidativa</strong> (membrana interna). ¡Excelente trabajo!';
+    } else {
+      ['gluco','krebs','fosfo'].forEach(k => {
+        document.getElementById('gb-' + k).classList.remove('selected');
+        document.getElementById('gb-' + k).classList.add('locked-wrong');
+        document.getElementById('gb-' + k).disabled = true;
+      });
+      fb.className = 'game-feedback show fail';
+      fb.innerHTML = '❌ El orden no es correcto. Recuerda: primero ocurre la <strong>Glucólisis</strong> en el citoplasma, luego el <strong>Ciclo de Krebs</strong> en la mitocondria, y finalmente la <strong>Fosforilación Oxidativa</strong>. ¡Inténtalo de nuevo!';
+      document.getElementById('game-retry').classList.add('show');
+    }
+  }
+  function resetGame() {
+    gameOrder = [];
+    ['gluco','krebs','fosfo'].forEach(k => {
+      const b = document.getElementById('gb-' + k);
+      b.className = 'step-btn';
+      b.disabled = false;
+      document.getElementById('sn-' + k).textContent = '?';
+    });
+    document.getElementById('game-feedback').className = 'game-feedback';
+    document.getElementById('game-retry').classList.remove('show');
+  }
+
+  // ── Metacognition ──
+  function toggleMeta(btn) {
+    btn.classList.toggle('picked');
+  }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') navigate(1);
+    if (e.key === 'ArrowLeft') navigate(-1);
+  });
+</script>
+</body>
+</html>
